@@ -19,7 +19,7 @@ type WebhookEvent struct {
 type WebhookRepository interface {
 	Create(ctx context.Context, event *WebhookEvent) (bool, error)
 	GetPending(ctx context.Context, limit int) ([]*WebhookEvent, error)
-	MarkAsProcessing(ctx context.Context, eventID string)
+	MarkAsProcessing(ctx context.Context, eventID string) error
 	MarkAsProcessed(ctx context.Context, eventID string) error
 	MarkAsFailed(ctx context.Context, eventID string) error
 }

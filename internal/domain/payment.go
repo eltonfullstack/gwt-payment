@@ -60,15 +60,16 @@ func NewPayment(input NewPaymentInput) (*Payment, error) {
 	now := time.Now()
 
 	return &Payment{
-		PaymentID:     input.PaymentID,
-		OrderID:       input.OrderID,
-		Amount:        input.Amount,
-		PaymentMethod: PaymentMethodPIX,
-		Status:        PaymentStatusCreating,
-		Description:   input.Description,
-		Customer:      input.Customer,
-		CreatedAt:     now,
-		UpdatedAt:     now,
+		PaymentID:         input.PaymentID,
+		OrderID:           input.OrderID,
+		ExternalReference: input.PaymentID,
+		Amount:            input.Amount,
+		PaymentMethod:     PaymentMethodPIX,
+		Status:            PaymentStatusCreating,
+		Description:       input.Description,
+		Customer:          input.Customer,
+		CreatedAt:         now,
+		UpdatedAt:         now,
 	}, nil
 }
 
@@ -83,7 +84,7 @@ func (p *Payment) ChangeStatus(status PaymentStatus) error {
 	}
 
 	if !p.CanTransitionTo(status) {
-		return ErrInvalidPaymentStatus
+		return ErrInvalidPaymentTransition
 	}
 
 	p.Status = status
